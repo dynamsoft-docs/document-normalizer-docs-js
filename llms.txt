@@ -1,0 +1,44 @@
+---
+layout: null
+sitemap: false
+---
+
+# Document Normalizer - Web Edition (Capture Vision v3.x)
+
+> This Layer URL: https://www.dynamsoft.com/document-normalizer/docs/web/
+
+This documentation covers Dynamsoft Document Normalizer in Dynamsoft Capture Vision v3.x. It defines the Document Normalizer APIs for the web (JavaScript) edition.
+
+**Language Edition:**
+- JavaScript API reference: https://www.dynamsoft.com/document-normalizer/docs/web/programming/javascript/api-reference/document-normalizer-module.md
+
+## LLM Guidance
+
+- `CaptureVisionRouter`, from the Workflow Layer, is the entry point. This layer documents the Document Normalizer results, settings, and module class.
+- The package `dynamsoft-capture-vision-bundle` includes the Document Normalizer.
+- The preset template `DetectAndNormalizeDocument_Default` detects document boundaries and normalizes the documents. `DetectDocumentBoundaries_Default` only detects, and `NormalizeDocument_Default` only normalizes.
+- Read `processedDocumentResult` from the `CapturedResult`, or implement `onProcessedDocumentResultReceived` in a `CapturedResultReceiver`. The result holds `detectedQuadResultItems`, `deskewedImageResultItems`, and `enhancedImageResultItems`.
+- The deskewed and enhanced image items have the methods `toCanvas()`, `toImage()`, and `toBlob()`.
+- `SimplifiedDocumentNormalizerSettings` holds the simple settings. The full parameter reference is at https://www.dynamsoft.com/capture-vision/docs/core/parameters/reference/.
+
+## Related Layers
+
+**Workflow Layer (CaptureVisionRouter):**
+- Server Editions: https://www.dynamsoft.com/capture-vision/docs/server/llms.txt
+- Web Editions: https://www.dynamsoft.com/capture-vision/docs/web/llms.txt
+- Mobile Editions: https://www.dynamsoft.com/capture-vision/docs/mobile/llms.txt
+
+**Core Concepts & Parameter Layer:**
+- Parameter & Architecture Reference: https://www.dynamsoft.com/capture-vision/docs/core/llms.txt
+
+**Other Document Normalizer Editions:**
+- Server Editions: https://www.dynamsoft.com/document-normalizer/docs/server/llms.txt
+- Mobile Editions: https://www.dynamsoft.com/document-normalizer/docs/mobile/llms.txt
+
+**Document scanner with a ready-made user interface:**
+- Mobile Document Scanner JavaScript: https://www.dynamsoft.com/mobile-document-scanner/docs/web/llms.txt
+
+## Pages
+
+{% for article in site.pages %}{% if article.title and article.url != '/search.html' %}{% unless article.ignore or article.url contains '/normalized-image' or article.url contains '/detected-quads-result' %}- [{{article.title}}](https://www.dynamsoft.com{{ article.url | relative_url | replace: '.html', '.md' }}): {{ article.description }}{% endunless %}{% endif %}
+{% endfor %}
